@@ -16,7 +16,7 @@ B5StrokeCapTests >> testBlCapSelectorMapping [
 ]
 
 { #category : 'tests' }
-B5StrokeCapTests >> testDefaultCapIsRound [
+B5StrokeCapTests >> testDefaultCapIsSquare [
 
 	self assert: (B5Line from: 0 @ 0 to: 100 @ 0) capStyle equals: #square
 ]

@@ -9,12 +9,13 @@ Class {
 { #category : 'tests' }
 B5ImageTests >> testFromFile [
 
-	| space img |
+	| space img file |
+	file := FileReference newTempFilePrefix: 'b5image' suffix: '.png'.
+	file binaryWriteStreamDo: [ :stream |
+		PNGReadWriter putForm: (Form extent: 20 @ 10 depth: 32) onStream: stream ].
 	space := B5Space new.
-	img := B5Image fromFilePath:
-		       '/Users/domenicocipriani/MyStuff/coding/chucK/chuGL/assets/ChuckCat.png'.
+	img := B5Image fromFilePath: file fullName.
 	space root addChild: img.
-   space pulse.          "run one cycle synchronously"
-
-	self assert: img extent equals: 1000 @ 1000
+	self assert: img sourceForm extent equals: 20 @ 10.
+	file ensureDelete
 ]

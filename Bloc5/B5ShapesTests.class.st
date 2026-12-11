@@ -58,8 +58,8 @@ B5ShapesTests >> testB5RectCreation [
 	| blocRect ncRect |
 	blocRect := BlElement new geometry: BlRectangleGeometry new.
 
-	ncRect := B5Circle new.
-	self assert: blocRect geometry equals: blocRect geometry
+	ncRect := B5Rect new.
+	self assert: ncRect geometry class equals: blocRect geometry class
 ]
 
 { #category : 'tests' }

@@ -68,21 +68,15 @@ B5Curve >> bezierControlPoints [
 { #category : 'initialization' }
 B5Curve >> initialize [
     super initialize.
+    stroke := Color blue.
+    strokeWeight := 3.
     cp1 := 0@0. a1 := 0@0. a2 := 0@0. cp2 := 0@0
 ]
 
 { #category : 'private' }
 B5Curve >> refreshGeometry [
-    | b |
-stroke := Color blue.
-strokeWeight  := 3.
-    b := BlBorder builder.
-    b paint: stroke; width: strokeWeight.
-    capStyle = #round   ifTrue: [ b capRound ].
-    capStyle = #project ifTrue: [ b capSquare ].
-    capStyle = #butt    ifTrue: [ b capButt ].
     self geometry: (BlBezierCurveGeometry controlPoints: self bezierControlPoints).
-    self border: b build
+    self buildOpenPathBorder
 ]
 
 { #category : 'initialization' }
@@ -90,4 +84,16 @@ B5Curve >> setCp1: q1 a1: q2 a2: q3 cp2: q4 [
     cp1 := q1. a1 := q2. a2 := q3. cp2 := q4.
     self refreshGeometry .
     ^ self
+]
+
+{ #category : 'accessing' }
+B5Curve >> stroke: aColor [
+    stroke := aColor.
+    self buildOpenPathBorder
+]
+
+{ #category : 'accessing' }
+B5Curve >> strokeWeight: aNumber [
+    strokeWeight := aNumber.
+    self buildOpenPathBorder
 ]

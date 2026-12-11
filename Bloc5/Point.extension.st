@@ -3,7 +3,7 @@ Extension { #name : 'Point' }
 { #category : '*Bloc5' }
 Point >> isHitAt: aClickPosition [
 
-self isHitAt: aClickPosition tolerance: 5
+	^ self isHitAt: aClickPosition tolerance: 5
 ]
 
 { #category : '*Bloc5' }

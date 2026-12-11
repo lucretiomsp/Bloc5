@@ -64,7 +64,7 @@ B5Text >> fontSize: anInteger [
 	fontSize := anInteger.
 
 	self string: ( textString asRopedText
-		        foreground: Color orange;
+		        foreground: textColor;
 		        fontSize: anInteger;
 		        fontName:fontName )
 ]

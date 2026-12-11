@@ -6,7 +6,6 @@ Class {
 	#name : 'B5Point',
 	#superclass : 'B5Shape',
 	#instVars : [
-		'position',
 		'pointSize'
 	],
 	#category : 'Bloc5-Shapes',
@@ -18,10 +17,8 @@ Class {
 B5Point >> initialize [
 
 	super initialize.
-	position := 0 @ 0.
 	pointSize := 1.
 	self
-		position: position;
 		extent: pointSize@pointSize ;
 		geometry: BlCircleGeometry new;
 		background: Color black;

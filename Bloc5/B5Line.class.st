@@ -30,8 +30,7 @@ B5Line >> endPoint [
 B5Line >> endPoint: aPoint [
 
 	endPoint := aPoint.
-	self refreshGeometry.
-	Object inform: 'CHanged end point'
+	self refreshGeometry
 ]
 
 { #category : 'accessing' }
