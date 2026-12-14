@@ -28,11 +28,14 @@ B5OpenPathStroke >> blCapSelector [
 
 { #category : 'API - painting settings' }
 B5OpenPathStroke >> buildOpenPathBorder [
-    self border: (BlBorder builder
+    | builder |
+    builder := BlBorder builder
         paint: self stroke;
         width: self strokeWeight;
-        perform: self blCapSelector;
-        build).
+        yourself.
+    builder perform: self blCapSelector.
+    self strokeJoin applyTo: builder.
+    self border: builder build.
     self outskirts: BlOutskirts centered
 ]
 

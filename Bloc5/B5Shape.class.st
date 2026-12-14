@@ -1,30 +1,47 @@
 "
 Super class for all high level classe with shapes a la p5js.
-## Transformation API (p5.js-style)
----------------------------------
-Per-shape transforms, composed in the order messages are sent
-(not a fixed TRS order). Stored as an OrderedCollection of blocks
-in `transformations`, replayed each call via updateTransform.
 
-  translate: aPoint     - shift by aPoint
-  rotate: degrees       - rotate (degrees, not radians; p5 deviation)
-  scale: aNumberOrPoint - scale uniformly or per-axis
-  resetMatrix           - clear all transforms back to identity
+## Style API (p5.js-style), Phase 1
+A shape owns a B5Style (fill, stroke, strokeWeight, strokeJoin, colorMode).
+
+  fill: aColor           - fill, accepts a Color or a B5Color
+  noFill                 - transparent fill
+  stroke: aColor         - stroke color
+  noStroke               - transparent stroke
+  strokeWeight: n        - stroke width
+  strokeJoin: aJoin      - B5StrokeJoin miter, round or bevel (or #miter #round #bevel)
+  colorMode: aMode       - B5ColorMode rgb, hsb or hsl
+
+## Transformation API (p5.js-style)
+Provided by the trait B5Transformable (shared with B5Group). Each call adds a
+B5Transformation command to a B5TransformStack, replayed by updateTransform.
+Transforms compose in the order messages are sent (not a fixed TRS order).
+
+  translate: aPoint      - shift by aPoint
+  rotate: angle          - rotate, unit given by angleMode (degrees by default)
+  scale: aNumberOrPoint  - scale uniformly or per-axis
+  shearX: angle          - shear along x
+  shearY: angle          - shear along y
+  applyMatrixA:b:c:d:e:f: - arbitrary 2D matrix
+  resetMatrix            - clear all transforms back to identity
+  angleMode: aMode       - B5AngleMode degrees or radians
 
 Origin is top-left, matching p5's coordinate system.
-Children transform with their parent automatically (Bloc scene graph).
-Deferred: shearX:, shearY:, applyMatrix: (no clean Bloc builder verb yet).
+Children transform with their parent automatically (Bloc scene graph): there is
+no push/pop, group shapes in a B5Group instead.
+
+## Positioning
+mode: #center #corner #radius #corners (B5Mode Strategy), then at: aPoint size: aSizeOrPoint
+mirrors rect(x, y, w, h) in that mode.
 "
 Class {
 	#name : 'B5Shape',
 	#superclass : 'BlElement',
-	#traits : 'B5EventHandler + B5OnePointPosition',
-	#classTraits : 'B5EventHandler classTrait + B5OnePointPosition classTrait',
+	#traits : 'B5EventHandler + B5OnePointPosition + B5Transformable',
+	#classTraits : 'B5EventHandler classTrait + B5OnePointPosition classTrait + B5Transformable classTrait',
 	#instVars : [
 		'mode',
-		'transformations',
-		'stroke',
-		'strokeWeight'
+		'style'
 	],
 	#classVars : [
 		'ModesDictionary'
@@ -46,7 +63,16 @@ B5Shape class >> setModes [
 
 	ModesDictionary := Dictionary new.
 	ModesDictionary at: #center put: B5ModeCenter.
-	ModesDictionary at: #corner put: B5ModeCorner
+	ModesDictionary at: #corner put: B5ModeCorner.
+	ModesDictionary at: #radius put: B5ModeRadius.
+	ModesDictionary at: #corners put: B5ModeCorners
+]
+
+{ #category : 'positioning' }
+B5Shape >> at: aPoint size: aSizeOrPoint [
+	"p5js rect(x, y, w, h) / ellipse(x, y, w, h): place and size the shape according to its mode. In #corners mode the second argument is the opposite corner, in #radius mode it is half of the size"
+
+	self mode place: self at: aPoint size: aSizeOrPoint
 ]
 
 { #category : 'calcul' }
@@ -55,19 +81,42 @@ B5Shape >> calculateCornerCoordinates [
 	^ self mode calculateCornerCoordinates
 ]
 
+{ #category : 'style' }
+B5Shape >> colorMode [
+	"p5js colorMode()"
+
+	^ style colorMode
+]
+
+{ #category : 'style' }
+B5Shape >> colorMode: aB5ColorMode [
+	"p5js colorMode(mode)"
+
+	style colorMode: aB5ColorMode
+]
+
+{ #category : 'background coloring' }
+B5Shape >> fill [
+	"p5js fill(): the current fill color"
+
+	^ style fill
+]
+
 { #category : 'background coloring' }
 B5Shape >> fill: aColor [
+	"p5js fill(color). aColor is a Color or a B5Color"
 
-"p5js synonim of background:"
-	self background: aColor 
+	style fill: aColor.
+	self background: style fill
 ]
 
 { #category : 'initialization' }
 B5Shape >> initialize [
 
 	super initialize.
-	self mode: #center.
-	transformations := OrderedCollection new.
+	style := B5Style new.
+	self initializeTransformable.
+	self mode: #center
 ]
 
 { #category : 'accessing' }
@@ -89,9 +138,19 @@ B5Shape >> modesDictionary [
 ]
 
 { #category : 'background coloring' }
-B5Shape >> noFill [ 
+B5Shape >> noFill [
+	"p5js noFill()"
 
-self background: Color transparent 
+	style noFill.
+	self background: style fill
+]
+
+{ #category : 'bordering' }
+B5Shape >> noStroke [
+	"p5js noStroke(). A later stroke: brings the stroke back"
+
+	style noStroke.
+	self rebuildBorder
 ]
 
 { #category : 'api - bounds' }
@@ -101,66 +160,66 @@ B5Shape >> position: aPoint [
 ]
 
 { #category : 'private' }
-B5Shape >> resetMatrix [
-    transformations := OrderedCollection new.
-    self updateTransform
+B5Shape >> rebuildBorder [
+	"Apply the stroke, weight and join of the style to the Bloc border. Open shapes redefine this to also apply their cap"
 
-]
-
-{ #category : 'transformations' }
-B5Shape >> rotate: anAngle [
-	transformations add: [ :t | t rotateBy: anAngle ].
-	self updateTransform
-]
-
-{ #category : 'trans' }
-B5Shape >> scale: aNumberOrPoint [
-    transformations add: [ :t | t scaleBy: aNumberOrPoint asPoint ].
-    self updateTransform
-
+	| builder |
+	builder := BlBorderBuilder new
+		           paint: style stroke;
+		           width: style strokeWeight;
+		           yourself.
+	style strokeJoin applyTo: builder.
+	self border: builder build
 ]
 
 { #category : 'bordering' }
-B5Shape >> stroke [ 
-^ stroke
+B5Shape >> stroke [
+	"p5js stroke(): the current stroke color"
+
+	^ style stroke
 ]
 
 { #category : 'bordering' }
 B5Shape >> stroke: aColor [
-	"change the width of the line"
+	"p5js stroke(color). aColor is a Color or a B5Color"
 
-	| borderWidth |
-	borderWidth := self border width.
-	self border: (BlBorder paint: aColor width: borderWidth)
+	style stroke: aColor.
+	self rebuildBorder
 ]
 
 { #category : 'bordering' }
-B5Shape >> strokeWeight [ 
-^ strokeWeight
+B5Shape >> strokeJoin [
+	"p5js strokeJoin(): a B5StrokeJoin"
+
+	^ style strokeJoin
 ]
 
 { #category : 'bordering' }
-B5Shape >> strokeWeight: anInteger [
-"change the width of the line"
-| color |
-color := self border paint.
-self border: (BlBorder paint: color width: anInteger ).
+B5Shape >> strokeJoin: aSymbolOrJoin [
+	"p5js strokeJoin(join): a B5StrokeJoin, or #miter #round #bevel"
+
+	style strokeJoin: aSymbolOrJoin.
+	self rebuildBorder
+]
+
+{ #category : 'bordering' }
+B5Shape >> strokeWeight [
+	"p5js strokeWeight(): the stroke width"
+
+	^ style strokeWeight
+]
+
+{ #category : 'bordering' }
+B5Shape >> strokeWeight: aNumber [
+	"p5js strokeWeight(n)"
+
+	style strokeWeight: aNumber.
+	self rebuildBorder
 ]
 
 { #category : 'accessing' }
-B5Shape >> transformations [ 
-^ transformations
-]
+B5Shape >> style [
+	"The B5Style holding fill, stroke, weight, join and color mode"
 
-{ #category : 'translate' }
-B5Shape >> translate: aPoint [
-    transformations add: [ :t | t translateBy: aPoint ].
-    self updateTransform.
-]
-
-{ #category : 'private' }
-B5Shape >> updateTransform [
-    self transformDo: [ :t |
-        t origin: BlAffineTransformationTopLeftOrigin new.
-        transformations do: [ :each | each value: t ] ]
+	^ style
 ]

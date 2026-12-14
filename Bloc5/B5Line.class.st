@@ -43,8 +43,9 @@ self startPoint:  aPoint ; endPoint: anotherPoint .
 B5Line >> initialize [
 
    super initialize .
-	stroke := Color orange.
-	strokeWeight := 6.
+	self style
+		stroke: Color orange;
+		strokeWeight: 6.
 	startPoint := 100 @ 100.
 	endPoint := 300 @ 300.
 	self
@@ -70,14 +71,4 @@ B5Line >> startPoint: aPoint [
 	self refreshGeometry
 ]
 
-{ #category : 'accessing' }
-B5Line >> stroke: aColor [
-    stroke := aColor.
-    self buildOpenPathBorder
-]
 
-{ #category : 'accessing' }
-B5Line >> strokeWeight: anInteger [
-    strokeWeight := anInteger.
-    self buildOpenPathBorder
-]

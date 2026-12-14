@@ -68,8 +68,9 @@ B5Curve >> bezierControlPoints [
 { #category : 'initialization' }
 B5Curve >> initialize [
     super initialize.
-    stroke := Color blue.
-    strokeWeight := 3.
+    self style
+        stroke: Color blue;
+        strokeWeight: 3.
     cp1 := 0@0. a1 := 0@0. a2 := 0@0. cp2 := 0@0
 ]
 
@@ -86,14 +87,4 @@ B5Curve >> setCp1: q1 a1: q2 a2: q3 cp2: q4 [
     ^ self
 ]
 
-{ #category : 'accessing' }
-B5Curve >> stroke: aColor [
-    stroke := aColor.
-    self buildOpenPathBorder
-]
 
-{ #category : 'accessing' }
-B5Curve >> strokeWeight: aNumber [
-    strokeWeight := aNumber.
-    self buildOpenPathBorder
-]

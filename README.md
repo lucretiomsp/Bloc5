@@ -12,7 +12,9 @@ Metacello new
 Status
 
 
-Many 2D shapes (Circle, Ellipse, Square, Rect, Triangle, Quad, Arc, Line, Point, RegularPolygon, Bezier, Star, RoundedRect, Spline, Text, Image)
+Implemented 2D shapes: Circle, Ellipse, Square, Rect, Triangle, Quad, Arc, Line, Point, Curve (Catmull-Rom), Text, Image.
+Planned (not yet coded): RegularPolygon, Bezier, Star, RoundedRect, Spline. See [ROADMAP.md](ROADMAP.md) and [docs/p5-coverage.md](docs/p5-coverage.md).
+Style and color (Phase 1): `noStroke`, `strokeJoin:`, `colorMode`, `B5Color`, `lerp:amount:`, `angleMode`, `shearX:`, `shearY:`, `applyMatrixA:b:c:d:e:f:`, radius and corners modes, `B5Group` (replaces push/pop), `B5Space>>background:` and `clear`. See [docs/phases/phase-01-style-color.md](docs/phases/phase-01-style-color.md).
 Animation via B5Space>>drawAnimation:, configurable frame rate
 3D (raylib + FFI) planned.
 

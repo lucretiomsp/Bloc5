@@ -38,3 +38,10 @@ B5OpenShape >> initialize [
 super initialize .
 capStyle := #square
 ]
+
+{ #category : 'private' }
+B5OpenShape >> rebuildBorder [
+	"An open path also applies its cap and centers the outline"
+
+	self buildOpenPathBorder
+]

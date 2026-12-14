@@ -1,5 +1,12 @@
 "
-A BlSpace used to display the examples
+A BlSpace used to display the examples.
+
+Phase 1 adds, a la p5js:
+  background: aColor   - paint the background (Color or B5Color)
+  clear                - remove every shape and make the background transparent
+  colorMode: aMode     - B5ColorMode rgb, hsb or hsl, used by the color creation messages
+  colorFirst:second:third: / colorGray: - p5js color(), answer a B5Color in the current mode
+The space owns a B5Style, which holds its color mode.
 "
 Class {
 	#name : 'B5Space',
@@ -8,7 +15,8 @@ Class {
 	#classTraits : 'B5EventHandler classTrait',
 	#instVars : [
 		'frameRate',
-		'mousePosition'
+		'mousePosition',
+		'style'
 	],
 	#category : 'Bloc5-Space',
 	#package : 'Bloc5',
@@ -74,6 +82,7 @@ B5Space >> frameRate: anObject [
 B5Space >> initialize [
 
 	super initialize.
+	style := B5Style new.
 	self extent: self class extent.
 	self frameRate: 60.
 	self root background: Color white.
@@ -103,4 +112,61 @@ B5Space >> mouseY [
 B5Space >> requestFocus [ 
 
 self root requestFocus
+]
+
+{ #category : 'background' }
+B5Space >> background: aColor [
+	"p5js background(color). aColor is a Color or a B5Color"
+
+	self root background: aColor asColor
+]
+
+{ #category : 'background' }
+B5Space >> clear [
+	"p5js clear(): remove every shape and make the background transparent"
+
+	self root removeChildren.
+	self root background: Color transparent
+]
+
+{ #category : 'color' }
+B5Space >> colorFirst: aNumber second: bNumber third: cNumber [
+	"p5js color(v1, v2, v3), in the current color mode"
+
+	^ self colorMode colorFirst: aNumber second: bNumber third: cNumber
+]
+
+{ #category : 'color' }
+B5Space >> colorFirst: aNumber second: bNumber third: cNumber alpha: dNumber [
+	"p5js color(v1, v2, v3, a), in the current color mode"
+
+	^ self colorMode colorFirst: aNumber second: bNumber third: cNumber alpha: dNumber
+]
+
+{ #category : 'color' }
+B5Space >> colorGray: aNumber [
+	"p5js color(gray), in the current color mode"
+
+	^ self colorMode colorGray: aNumber
+]
+
+{ #category : 'color' }
+B5Space >> colorMode [
+	"p5js colorMode(): the current B5ColorMode"
+
+	^ style colorMode
+]
+
+{ #category : 'color' }
+B5Space >> colorMode: aB5ColorMode [
+	"p5js colorMode(mode)"
+
+	style colorMode: aB5ColorMode
+]
+
+{ #category : 'accessing' }
+B5Space >> style [
+	"The B5Style of the space: its color mode"
+
+	^ style
 ]
