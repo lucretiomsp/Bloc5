@@ -21,6 +21,12 @@ Class {
 	#tag : 'Shapes'
 }
 
+{ #category : 'testing' }
+B5OpenShape class >> isAbstractShape [
+
+	^ self == B5OpenShape
+]
+
 { #category : 'accessing' }
 B5OpenShape >> capStyle [ 
  ^ capStyle
@@ -36,7 +42,7 @@ capStyle := aCapStyle
 B5OpenShape >> initialize [ 
 
 super initialize .
-capStyle := #square
+capStyle := B5StrokeCap square
 ]
 
 { #category : 'private' }

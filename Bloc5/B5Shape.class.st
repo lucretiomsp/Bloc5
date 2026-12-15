@@ -51,6 +51,22 @@ Class {
 	#tag : 'Shapes'
 }
 
+{ #category : 'testing' }
+B5Shape class >> isAbstractShape [
+	"An abstract shape is never created by B5ShapeFactory"
+
+	^ self == B5Shape
+]
+
+{ #category : 'accessing' }
+B5Shape class >> kindName [
+	"The p5js-like name of this kind of shape: B5RegularPolygon answers #regularPolygon. B5ShapeFactory finds the class by it"
+
+	| className |
+	className := self name allButFirst: 2.
+	^ ((className copyFrom: 1 to: 1) asLowercase , className allButFirst) asSymbol
+]
+
 { #category : 'class initialization' }
 B5Shape class >> initialize [ 
 

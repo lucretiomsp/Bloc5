@@ -19,6 +19,13 @@ B5RecordingBuilder class >> on: aCollection [
 ]
 
 { #category : 'recording' }
+B5RecordingBuilder >> doesNotUnderstand: aMessage [
+	"Record any other message by its selector, as the cap and join strategies send unary messages to a border builder"
+
+	log add: aMessage selector
+]
+
+{ #category : 'recording' }
 B5RecordingBuilder >> rotateBy: aNumber [
 
 	log add: #rotateBy: -> aNumber
