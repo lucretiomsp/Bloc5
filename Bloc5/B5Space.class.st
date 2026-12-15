@@ -14,6 +14,9 @@ Phase 4 adds, a la p5js:
   randomSeed: / noiseSeed:      - p5js randomSeed() and noiseSeed()
   noiseDetail:falloff:          - p5js noiseDetail()
   createVectorX:y: (z:)         - p5js createVector()
+
+Phase 7 adds, a la p5js:
+  controls                      - the B5ControlFactory: createButton:, createCheckbox:checked:, createSlider:max:value:step:, createInput:
 "
 Class {
 	#name : 'B5Space',
@@ -25,7 +28,8 @@ Class {
 		'mousePosition',
 		'style',
 		'randomSource',
-		'noiseSource'
+		'noiseSource',
+		'controls'
 	],
 	#category : 'Bloc5-Space',
 	#package : 'Bloc5',
@@ -114,6 +118,13 @@ B5Space >> colorMode: aB5ColorMode [
 	style colorMode: aB5ColorMode
 ]
 
+{ #category : 'controls' }
+B5Space >> controls [
+	"The B5ControlFactory of the space: createButton:, createCheckbox:checked:, createSlider:max:value:step:, createInput:"
+
+	^ controls
+]
+
 { #category : 'math' }
 B5Space >> createVectorX: xNumber y: yNumber [
 	"p5js createVector(x, y)"
@@ -160,6 +171,7 @@ B5Space >> initialize [
 	self frameRate: 60.
 	randomSource := B5RandomSource uniform.
 	noiseSource := B5NoiseSource perlin.
+	controls := B5ControlFactory new.
 	self root background: Color white.
 	mousePosition := 0@0.
 self root addEventHandlerOn: BlMouseMoveEvent do: [ :event |
