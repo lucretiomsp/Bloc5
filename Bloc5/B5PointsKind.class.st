@@ -15,16 +15,16 @@ B5PointsKind class >> kindName [
 	^ #points
 ]
 
-{ #category : 'grouping' }
-B5PointsKind >> groupsFrom: aCollectionOfPoints [
-
-	^ aCollectionOfPoints collect: [ :each | { each } ]
-]
-
 { #category : 'applying' }
 B5PointsKind >> configure: aCustomShape [
 
 	aCustomShape strokeCap: #round
+]
+
+{ #category : 'grouping' }
+B5PointsKind >> groupsFrom: aCollectionOfPoints [
+
+	^ aCollectionOfPoints collect: [ :each | { each } ]
 ]
 
 { #category : 'building' }

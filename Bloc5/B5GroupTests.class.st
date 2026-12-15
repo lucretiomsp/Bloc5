@@ -10,6 +10,15 @@ Class {
 }
 
 { #category : 'tests' }
+B5GroupTests >> testAddAppendsShape [
+
+	| group |
+	group := B5Group new.
+	group add: B5Circle new.
+	self assert: group shapes size equals: 1
+]
+
+{ #category : 'tests' }
 B5GroupTests >> testChildKeepsOwnStyle [
 
 	| circle group |
@@ -41,16 +50,6 @@ B5GroupTests >> testGroupIsTransparentAndNotClipping [
 ]
 
 { #category : 'tests' }
-B5GroupTests >> testGroupsNest [
-
-	| inner outer |
-	inner := B5Group with: { B5Circle new }.
-	outer := B5Group with: { inner. B5Rect new }.
-	self assert: outer shapes size equals: 2.
-	self assert: inner parent equals: outer
-]
-
-{ #category : 'tests' }
 B5GroupTests >> testGroupTransformsLikeAShape [
 
 	| group |
@@ -60,10 +59,11 @@ B5GroupTests >> testGroupTransformsLikeAShape [
 ]
 
 { #category : 'tests' }
-B5GroupTests >> testAddAppendsShape [
+B5GroupTests >> testGroupsNest [
 
-	| group |
-	group := B5Group new.
-	group add: B5Circle new.
-	self assert: group shapes size equals: 1
+	| inner outer |
+	inner := B5Group with: { B5Circle new }.
+	outer := B5Group with: { inner. B5Rect new }.
+	self assert: outer shapes size equals: 2.
+	self assert: inner parent equals: outer
 ]

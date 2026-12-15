@@ -21,4 +21,3 @@ B5QuadStripKind >> groupsFrom: aCollectionOfPoints [
 	^ (1 to: aCollectionOfPoints size - 3 by: 2) collect: [ :index |
 		{ aCollectionOfPoints at: index. (aCollectionOfPoints at: index + 1). (aCollectionOfPoints at: index + 3). (aCollectionOfPoints at: index + 2) } ]
 ]
-

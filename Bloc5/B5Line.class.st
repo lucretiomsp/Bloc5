@@ -70,5 +70,3 @@ B5Line >> startPoint: aPoint [
 	startPoint := aPoint.
 	self refreshGeometry
 ]
-
-

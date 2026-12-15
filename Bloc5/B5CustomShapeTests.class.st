@@ -106,36 +106,6 @@ B5CustomShapeTests >> testContourNotAllowedInTriangles [
 	self should: [ builder beginContour ] raise: Error
 ]
 
-{ #category : 'tests - builder' }
-B5CustomShapeTests >> testCurvesNotAllowedInTriangles [
-
-	builder beginShape: #triangles.
-	self should: [ builder splineVertex: 1 @ 1 ] raise: Error.
-	self should: [ builder bezierVertex: 1 @ 1 control2: 2 @ 2 anchor: 3 @ 3 ] raise: Error
-]
-
-{ #category : 'tests - builder' }
-B5CustomShapeTests >> testDefaultShapeIsOpenPath [
-	| shape |
-	builder beginShape.
-	builder vertex: 0 @ 0; vertex: 10 @ 0; vertex: 10 @ 10.
-	shape := builder endShape.
-	self assert: shape subpaths size equals: 1.
-	self deny: shape subpaths first isClosed.
-	self assert: shape subpaths first points equals: { 0 @ 0. 10 @ 0. 10 @ 10 }
-]
-
-{ #category : 'tests - builder' }
-B5CustomShapeTests >> testVertexAfterEndContourIsAnError [
-
-	builder beginShape.
-	builder vertex: 0 @ 0.
-	builder beginContour.
-	builder vertex: 1 @ 1.
-	builder endContour.
-	self should: [ builder vertex: 2 @ 2 ] raise: Error
-]
-
 { #category : 'tests - shape' }
 B5CustomShapeTests >> testContourRendersAsAHole [
 	| shape host form |
@@ -154,6 +124,14 @@ B5CustomShapeTests >> testContourRendersAsAHole [
 	form := host exportAsForm.
 	self assert: (form pixelValueAt: 30 @ 30) equals: (Color orange pixelValueForDepth: 32).
 	self assert: (form pixelValueAt: 100 @ 100) equals: (Color white pixelValueForDepth: 32)
+]
+
+{ #category : 'tests - builder' }
+B5CustomShapeTests >> testCurvesNotAllowedInTriangles [
+
+	builder beginShape: #triangles.
+	self should: [ builder splineVertex: 1 @ 1 ] raise: Error.
+	self should: [ builder bezierVertex: 1 @ 1 control2: 2 @ 2 anchor: 3 @ 3 ] raise: Error
 ]
 
 { #category : 'tests - shape' }
@@ -189,6 +167,26 @@ B5CustomShapeTests >> testCustomShapeStyleApplies [
 	shape stroke: Color red; strokeWeight: 5; strokeCap: #round.
 	self assert: shape border width equals: 5.
 	self assert: shape capStyle equals: B5StrokeCap round
+]
+
+{ #category : 'tests - builder' }
+B5CustomShapeTests >> testDefaultShapeIsOpenPath [
+	| shape |
+	builder beginShape.
+	builder vertex: 0 @ 0; vertex: 10 @ 0; vertex: 10 @ 10.
+	shape := builder endShape.
+	self assert: shape subpaths size equals: 1.
+	self deny: shape subpaths first isClosed.
+	self assert: shape subpaths first points equals: { 0 @ 0. 10 @ 0. 10 @ 10 }
+]
+
+{ #category : 'tests - parts' }
+B5CustomShapeTests >> testEndingsAreStrategies [
+	| open |
+	open := B5Subpath open: { 0 @ 0. 1 @ 0. 1 @ 1 }.
+	self assert: (#open asB5ShapeEnding finish: open) equals: open.
+	self assert: (#close asB5ShapeEnding finish: open) isClosed.
+	self assert: B5ShapeEnding close asB5ShapeEnding equals: B5CloseEnding new
 ]
 
 { #category : 'tests - shape' }
@@ -259,6 +257,16 @@ B5CustomShapeTests >> testSplineVertexPassesThroughItsPoints [
 	self assert: points last equals: 100 @ 0
 ]
 
+{ #category : 'tests - parts' }
+B5CustomShapeTests >> testSubpathSegmentsAndArea [
+	| square |
+	square := B5Subpath closed: { 0 @ 0. 10 @ 0. 10 @ 10. 0 @ 10 }.
+	self assert: square segments size equals: 4.
+	self assert: square signedArea abs equals: 100.
+	self assert: square reversed signedArea equals: square signedArea negated.
+	self assert: (B5Subpath open: square points) segments size equals: 3
+]
+
 { #category : 'tests - kinds' }
 B5CustomShapeTests >> testTriangleFanSharesTheFirstVertex [
 	| shape |
@@ -284,23 +292,15 @@ B5CustomShapeTests >> testTrianglesGroupsOfThreeIgnoringLeftovers [
 	self assert: shape subpaths first isClosed
 ]
 
-{ #category : 'tests - parts' }
-B5CustomShapeTests >> testEndingsAreStrategies [
-	| open |
-	open := B5Subpath open: { 0 @ 0. 1 @ 0. 1 @ 1 }.
-	self assert: (#open asB5ShapeEnding finish: open) equals: open.
-	self assert: (#close asB5ShapeEnding finish: open) isClosed.
-	self assert: B5ShapeEnding close asB5ShapeEnding equals: B5CloseEnding new
-]
+{ #category : 'tests - builder' }
+B5CustomShapeTests >> testVertexAfterEndContourIsAnError [
 
-{ #category : 'tests - parts' }
-B5CustomShapeTests >> testSubpathSegmentsAndArea [
-	| square |
-	square := B5Subpath closed: { 0 @ 0. 10 @ 0. 10 @ 10. 0 @ 10 }.
-	self assert: square segments size equals: 4.
-	self assert: square signedArea abs equals: 100.
-	self assert: square reversed signedArea equals: square signedArea negated.
-	self assert: (B5Subpath open: square points) segments size equals: 3
+	builder beginShape.
+	builder vertex: 0 @ 0.
+	builder beginContour.
+	builder vertex: 1 @ 1.
+	builder endContour.
+	self should: [ builder vertex: 2 @ 2 ] raise: Error
 ]
 
 { #category : 'tests - parts' }

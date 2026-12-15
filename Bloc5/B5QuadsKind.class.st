@@ -20,4 +20,3 @@ B5QuadsKind >> groupsFrom: aCollectionOfPoints [
 
 	^ self groupsOf: 4 from: aCollectionOfPoints
 ]
-

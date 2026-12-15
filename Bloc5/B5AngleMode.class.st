@@ -33,6 +33,12 @@ B5AngleMode class >> radians [
 	^ B5RadiansMode new
 ]
 
+{ #category : 'comparing' }
+B5AngleMode >> = anObject [
+
+	^ self class == anObject class
+]
+
 { #category : 'converting' }
 B5AngleMode >> fromDegrees: aNumber [
 	"Answer aNumber (degrees) expressed in my unit"
@@ -40,21 +46,15 @@ B5AngleMode >> fromDegrees: aNumber [
 	^ self subclassResponsibility
 ]
 
+{ #category : 'comparing' }
+B5AngleMode >> hash [
+
+	^ self class hash
+]
+
 { #category : 'converting' }
 B5AngleMode >> toDegrees: aNumber [
 	"Answer aNumber, expressed in my unit, as degrees"
 
 	^ self subclassResponsibility
-]
-
-{ #category : 'comparing' }
-B5AngleMode >> = anObject [
-
-	^ self class == anObject class
-]
-
-{ #category : 'comparing' }
-B5AngleMode >> hash [
-
-	^ self class hash
 ]

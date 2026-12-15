@@ -20,4 +20,3 @@ B5TriangleStripKind >> groupsFrom: aCollectionOfPoints [
 
 	^ (1 to: aCollectionOfPoints size - 2) collect: [ :index | aCollectionOfPoints copyFrom: index to: index + 2 ]
 ]
-

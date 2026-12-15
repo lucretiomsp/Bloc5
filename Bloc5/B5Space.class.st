@@ -58,10 +58,74 @@ B5Space >> addChildren: aCollection [
 	self root addChildren: aCollection 
 ]
 
+{ #category : 'background' }
+B5Space >> background: aColor [
+	"p5js background(color). aColor is a Color or a B5Color"
+
+	self root background: aColor asColor
+]
+
 { #category : 'accessing' }
 B5Space >> centerCoordinates [
 
 	^ self class centerCoordinates
+]
+
+{ #category : 'background' }
+B5Space >> clear [
+	"p5js clear(): remove every shape and make the background transparent"
+
+	self root removeChildren.
+	self root background: Color transparent
+]
+
+{ #category : 'color' }
+B5Space >> colorFirst: aNumber second: bNumber third: cNumber [
+	"p5js color(v1, v2, v3), in the current color mode"
+
+	^ self colorMode colorFirst: aNumber second: bNumber third: cNumber
+]
+
+{ #category : 'color' }
+B5Space >> colorFirst: aNumber second: bNumber third: cNumber alpha: dNumber [
+	"p5js color(v1, v2, v3, a), in the current color mode"
+
+	^ self colorMode colorFirst: aNumber second: bNumber third: cNumber alpha: dNumber
+]
+
+{ #category : 'color' }
+B5Space >> colorGray: aNumber [
+	"p5js color(gray), in the current color mode"
+
+	^ self colorMode colorGray: aNumber
+]
+
+{ #category : 'color' }
+B5Space >> colorMode [
+	"p5js colorMode(): the current B5ColorMode"
+
+	^ style colorMode
+]
+
+{ #category : 'color' }
+B5Space >> colorMode: aB5ColorMode [
+	"p5js colorMode(mode)"
+
+	style colorMode: aB5ColorMode
+]
+
+{ #category : 'math' }
+B5Space >> createVectorX: xNumber y: yNumber [
+	"p5js createVector(x, y)"
+
+	^ B5Vector x: xNumber y: yNumber
+]
+
+{ #category : 'math' }
+B5Space >> createVectorX: xNumber y: yNumber z: zNumber [
+	"p5js createVector(x, y, z)"
+
+	^ B5Vector x: xNumber y: yNumber z: zNumber
 ]
 
 { #category : 'animation' }
@@ -119,83 +183,6 @@ B5Space >> mouseY [
     ^ mousePosition y
 ]
 
-{ #category : 'steps - interactions' }
-B5Space >> requestFocus [ 
-
-self root requestFocus
-]
-
-{ #category : 'background' }
-B5Space >> background: aColor [
-	"p5js background(color). aColor is a Color or a B5Color"
-
-	self root background: aColor asColor
-]
-
-{ #category : 'background' }
-B5Space >> clear [
-	"p5js clear(): remove every shape and make the background transparent"
-
-	self root removeChildren.
-	self root background: Color transparent
-]
-
-{ #category : 'color' }
-B5Space >> colorFirst: aNumber second: bNumber third: cNumber [
-	"p5js color(v1, v2, v3), in the current color mode"
-
-	^ self colorMode colorFirst: aNumber second: bNumber third: cNumber
-]
-
-{ #category : 'color' }
-B5Space >> colorFirst: aNumber second: bNumber third: cNumber alpha: dNumber [
-	"p5js color(v1, v2, v3, a), in the current color mode"
-
-	^ self colorMode colorFirst: aNumber second: bNumber third: cNumber alpha: dNumber
-]
-
-{ #category : 'color' }
-B5Space >> colorGray: aNumber [
-	"p5js color(gray), in the current color mode"
-
-	^ self colorMode colorGray: aNumber
-]
-
-{ #category : 'color' }
-B5Space >> colorMode [
-	"p5js colorMode(): the current B5ColorMode"
-
-	^ style colorMode
-]
-
-{ #category : 'color' }
-B5Space >> colorMode: aB5ColorMode [
-	"p5js colorMode(mode)"
-
-	style colorMode: aB5ColorMode
-]
-
-{ #category : 'accessing' }
-B5Space >> style [
-	"The B5Style of the space: its color mode"
-
-	^ style
-]
-
-{ #category : 'math' }
-B5Space >> createVectorX: xNumber y: yNumber [
-	"p5js createVector(x, y)"
-
-	^ B5Vector x: xNumber y: yNumber
-]
-
-{ #category : 'math' }
-B5Space >> createVectorX: xNumber y: yNumber z: zNumber [
-	"p5js createVector(x, y, z)"
-
-	^ B5Vector x: xNumber y: yNumber z: zNumber
-]
-
 { #category : 'math' }
 B5Space >> noiseDetail: anInteger falloff: aNumber [
 	"p5js noiseDetail(lod, falloff)"
@@ -241,4 +228,17 @@ B5Space >> randomSource [
 B5Space >> randomSource: aB5RandomSource [
 
 	randomSource := aB5RandomSource
+]
+
+{ #category : 'steps - interactions' }
+B5Space >> requestFocus [ 
+
+self root requestFocus
+]
+
+{ #category : 'accessing' }
+B5Space >> style [
+	"The B5Style of the space: its color mode"
+
+	^ style
 ]

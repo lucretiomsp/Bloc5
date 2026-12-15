@@ -32,6 +32,25 @@ B5ModesTests >> testCalculateCornerCoordinatesForCornerMode [
 ]
 
 { #category : 'tests' }
+B5ModesTests >> testCenterModeAtSize [
+
+	| rect |
+	rect := B5Rect new mode: #center; yourself.
+	rect at: 100 @ 100 size: 40 @ 20.
+	self assert: rect constraints position equals: 80 @ 90
+]
+
+{ #category : 'tests' }
+B5ModesTests >> testCornerModeAtSize [
+
+	| rect |
+	rect := B5Rect new mode: #corner; yourself.
+	rect at: 20 @ 30 size: 40 @ 10.
+	self assert: rect constraints position equals: 20 @ 30.
+	self assert: rect constraints horizontal resizer size equals: 40
+]
+
+{ #category : 'tests' }
 B5ModesTests >> testCornersModeAcceptsAnyCornerOrder [
 
 	| rect |
@@ -54,22 +73,10 @@ B5ModesTests >> testCornersModePlacesRectBetweenCorners [
 ]
 
 { #category : 'tests' }
-B5ModesTests >> testCornerModeAtSize [
+B5ModesTests >> testRadiusAndCornersModesAreRegistered [
 
-	| rect |
-	rect := B5Rect new mode: #corner; yourself.
-	rect at: 20 @ 30 size: 40 @ 10.
-	self assert: rect constraints position equals: 20 @ 30.
-	self assert: rect constraints horizontal resizer size equals: 40
-]
-
-{ #category : 'tests' }
-B5ModesTests >> testCenterModeAtSize [
-
-	| rect |
-	rect := B5Rect new mode: #center; yourself.
-	rect at: 100 @ 100 size: 40 @ 20.
-	self assert: rect constraints position equals: 80 @ 90
+	self assert: (B5Rect new mode: #radius; yourself) mode class equals: B5ModeRadius.
+	self assert: (B5Rect new mode: #corners; yourself) mode class equals: B5ModeCorners
 ]
 
 { #category : 'tests' }
@@ -80,11 +87,4 @@ B5ModesTests >> testRadiusModeDoublesTheSize [
 	circle at: 100 @ 100 size: 30.
 	self assert: circle constraints horizontal resizer size equals: 60.
 	self assert: circle constraints position equals: 70 @ 70
-]
-
-{ #category : 'tests' }
-B5ModesTests >> testRadiusAndCornersModesAreRegistered [
-
-	self assert: (B5Rect new mode: #radius; yourself) mode class equals: B5ModeRadius.
-	self assert: (B5Rect new mode: #corners; yourself) mode class equals: B5ModeCorners
 ]

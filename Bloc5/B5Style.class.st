@@ -1,9 +1,9 @@
 "
-I hold the drawing state of a shape: fill, stroke color, stroke weight, stroke join and color mode.
+I hold the drawing state of a shape: fill, stroke color, stroke weight, stroke join, color mode, tint and text style (B5TextStyle).
 
 Pattern: **Value object / Composite of attributes**. Instead of loose instance variables in every shape, the drawing state is one object that can be read, copied and compared. Every B5Shape owns one (B5Shape>>style). There is no push/pop in Bloc5: to scope a style, put shapes in a B5Group (or any parent element), each shape keeps its own B5Style.
 
-p5js mapping: fill(), noFill(), stroke(), noStroke(), strokeWeight(), strokeJoin(), colorMode().
+p5js mapping: fill(), noFill(), stroke(), noStroke(), strokeWeight(), strokeJoin(), colorMode(), tint(), noTint(), and through textStyle the text*() functions.
 I only store the state. The shape applies it to Bloc (see B5Shape>>rebuildBorder), so I do not know about Bloc.
 
 Defaults: black fill, black stroke, stroke weight 0 (no border, like the shapes were before), miter join, RGB color mode.
@@ -21,7 +21,9 @@ Class {
 		'stroke',
 		'strokeWeight',
 		'strokeJoin',
-		'colorMode'
+		'colorMode',
+		'textStyle',
+		'tint'
 	],
 	#category : 'Bloc5-Style',
 	#package : 'Bloc5',
@@ -62,7 +64,9 @@ B5Style >> initialize [
 	stroke := Color black.
 	strokeWeight := 0.
 	strokeJoin := B5StrokeJoin miter.
-	colorMode := B5ColorMode rgb
+	colorMode := B5ColorMode rgb.
+	textStyle := B5TextStyle new.
+	tint := Color white
 ]
 
 { #category : 'accessing' }
@@ -77,6 +81,13 @@ B5Style >> noStroke [
 	"p5js noStroke(): a transparent stroke. A later stroke: brings the stroke back"
 
 	stroke := Color transparent
+]
+
+{ #category : 'accessing' }
+B5Style >> noTint [
+	"p5js noTint(): white, which changes no color"
+
+	tint := Color white
 ]
 
 { #category : 'accessing' }
@@ -116,4 +127,30 @@ B5Style >> strokeWeight [
 B5Style >> strokeWeight: aNumber [
 
 	strokeWeight := aNumber
+]
+
+{ #category : 'accessing' }
+B5Style >> textStyle [
+	"p5js textFont(), textSize(), textAlign(), textLeading(), textWrap(): the B5TextStyle"
+
+	^ textStyle
+]
+
+{ #category : 'accessing' }
+B5Style >> textStyle: aB5TextStyle [
+
+	textStyle := aB5TextStyle
+]
+
+{ #category : 'accessing' }
+B5Style >> tint [
+	"p5js tint(): the color an image is multiplied by. White when there is no tint"
+
+	^ tint
+]
+
+{ #category : 'accessing' }
+B5Style >> tint: aColor [
+
+	tint := aColor asColor
 ]

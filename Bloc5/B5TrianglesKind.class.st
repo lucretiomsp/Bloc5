@@ -20,4 +20,3 @@ B5TrianglesKind >> groupsFrom: aCollectionOfPoints [
 
 	^ self groupsOf: 3 from: aCollectionOfPoints
 ]
-

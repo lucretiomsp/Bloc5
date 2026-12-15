@@ -30,17 +30,6 @@ B5CubicBezier class >> a: anAnchor b: aControl c: anotherControl d: anotherAncho
 ]
 
 { #category : 'instance creation' }
-B5CubicBezier class >> catmullRomFrom: p0 through: p1 to: p2 next: p3 [
-	"The cubic Bezier going from p1 to p2 that a Catmull-Rom spline draws, p0 and p3 being the neighbours"
-
-	^ self
-		  a: p1
-		  b: p1 + ((p2 - p0) / 6)
-		  c: p2 - ((p3 - p1) / 6)
-		  d: p2
-]
-
-{ #category : 'instance creation' }
 B5CubicBezier class >> catmullRomAt: anIndex through: aCollectionOfPoints [
 	"The Catmull-Rom segment between the points anIndex and anIndex + 1. The first and last points are their own neighbours"
 
@@ -49,6 +38,17 @@ B5CubicBezier class >> catmullRomAt: anIndex through: aCollectionOfPoints [
 		  through: (aCollectionOfPoints at: anIndex)
 		  to: (aCollectionOfPoints at: anIndex + 1)
 		  next: (aCollectionOfPoints at: (anIndex + 2 min: aCollectionOfPoints size))
+]
+
+{ #category : 'instance creation' }
+B5CubicBezier class >> catmullRomFrom: p0 through: p1 to: p2 next: p3 [
+	"The cubic Bezier going from p1 to p2 that a Catmull-Rom spline draws, p0 and p3 being the neighbours"
+
+	^ self
+		  a: p1
+		  b: p1 + ((p2 - p0) / 6)
+		  c: p2 - ((p3 - p1) / 6)
+		  d: p2
 ]
 
 { #category : 'comparing' }

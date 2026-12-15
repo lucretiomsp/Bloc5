@@ -23,6 +23,13 @@ Class {
 	#tag : 'Modes'
 }
 
+{ #category : 'placing' }
+B5Mode >> anchorAt: aPoint size: aSizeOrPoint [
+	"Hook of place:at:size:. The point handed to the shape position:, which then applies this mode. By default the first point"
+
+	^ aPoint
+]
+
 { #category : 'calcul' }
 B5Mode >> calculateCornerCoordinates [
 
@@ -45,13 +52,6 @@ B5Mode >> child [
 B5Mode >> child: aB5Shape [
 
 	child := aB5Shape
-]
-
-{ #category : 'placing' }
-B5Mode >> anchorAt: aPoint size: aSizeOrPoint [
-	"Hook of place:at:size:. The point handed to the shape position:, which then applies this mode. By default the first point"
-
-	^ aPoint
 ]
 
 { #category : 'placing' }

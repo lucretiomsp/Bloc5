@@ -220,6 +220,12 @@ B5Vector >> dot: aB5Vector [
 	^ x * aB5Vector x + (y * aB5Vector y) + (z * aB5Vector z)
 ]
 
+{ #category : 'comparing' }
+B5Vector >> hash [
+
+	^ x hash bitXor: (y hash bitXor: z hash)
+]
+
 { #category : 'geometry' }
 B5Vector >> heading [
 	"p5.Vector heading(): the angle of the xy part, in radians"
@@ -232,12 +238,6 @@ B5Vector >> headingIn: aB5AngleMode [
 	"heading, in the unit of aB5AngleMode"
 
 	^ aB5AngleMode fromDegrees: self heading radiansToDegrees
-]
-
-{ #category : 'comparing' }
-B5Vector >> hash [
-
-	^ x hash bitXor: (y hash bitXor: z hash)
 ]
 
 { #category : 'geometry' }

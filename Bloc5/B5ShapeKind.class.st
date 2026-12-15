@@ -15,6 +15,12 @@ Class {
 	#tag : 'CustomShapes'
 }
 
+{ #category : 'private' }
+B5ShapeKind class >> concreteKinds [
+
+	^ self allSubclasses reject: #isAbstractKind
+]
+
 { #category : 'testing' }
 B5ShapeKind class >> isAbstractKind [
 
@@ -39,12 +45,6 @@ B5ShapeKind class >> named: aSymbol [
 	"Factory Method: a new kind whose kindName is aSymbol"
 
 	^ (self concreteKinds detect: [ :each | each kindName == aSymbol ] ifNone: [ self error: 'Unknown shape kind: ' , aSymbol printString ]) new
-]
-
-{ #category : 'private' }
-B5ShapeKind class >> concreteKinds [
-
-	^ self allSubclasses reject: #isAbstractKind
 ]
 
 { #category : 'comparing' }

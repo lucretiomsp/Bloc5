@@ -50,11 +50,10 @@ B5StrokeJoin class >> round [
 	^ B5RoundJoin new
 ]
 
-{ #category : 'converting' }
-B5StrokeJoin >> asB5StrokeJoin [
-	"Double dispatch with Symbol>>asB5StrokeJoin, so strokeJoin: accepts both without type tests"
+{ #category : 'comparing' }
+B5StrokeJoin >> = anObject [
 
-	^ self
+	^ self class == anObject class
 ]
 
 { #category : 'applying' }
@@ -64,10 +63,11 @@ B5StrokeJoin >> applyTo: aBlBorderBuilder [
 	self subclassResponsibility
 ]
 
-{ #category : 'comparing' }
-B5StrokeJoin >> = anObject [
+{ #category : 'converting' }
+B5StrokeJoin >> asB5StrokeJoin [
+	"Double dispatch with Symbol>>asB5StrokeJoin, so strokeJoin: accepts both without type tests"
 
-	^ self class == anObject class
+	^ self
 ]
 
 { #category : 'comparing' }

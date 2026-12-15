@@ -51,6 +51,13 @@ Class {
 	#tag : 'Shapes'
 }
 
+{ #category : 'class initialization' }
+B5Shape class >> initialize [ 
+
+
+self setModes
+]
+
 { #category : 'testing' }
 B5Shape class >> isAbstractShape [
 	"An abstract shape is never created by B5ShapeFactory"
@@ -65,13 +72,6 @@ B5Shape class >> kindName [
 	| className |
 	className := self name allButFirst: 2.
 	^ ((className copyFrom: 1 to: 1) asLowercase , className allButFirst) asSymbol
-]
-
-{ #category : 'class initialization' }
-B5Shape class >> initialize [ 
-
-
-self setModes
 ]
 
 { #category : 'class initialization' }

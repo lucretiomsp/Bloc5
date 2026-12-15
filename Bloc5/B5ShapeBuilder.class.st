@@ -38,13 +38,12 @@ Class {
 	#tag : 'CustomShapes'
 }
 
-{ #category : 'vertices' }
-B5ShapeBuilder >> bezierVertex: aControlPoint control2: anotherControlPoint anchor: anAnchor [
-	"p5js bezierVertex(): a cubic curve from the last vertex to anAnchor"
+{ #category : 'private' }
+B5ShapeBuilder >> add: aVertex [
 
 	self ensureBegun.
-	kind allowsCurves ifFalse: [ ^ self error: 'bezierVertex is only for a path, not for ' , kind kindName ].
-	self add: (B5BezierVertex control1: aControlPoint control2: anotherControlPoint anchor: anAnchor)
+	current ifNil: [ ^ self error: 'A vertex after endContour: the outline cannot go on' ].
+	current add: aVertex
 ]
 
 { #category : 'shape' }
@@ -72,6 +71,15 @@ B5ShapeBuilder >> beginShape: aKindOrSymbol [
 	kind := aKindOrSymbol asB5ShapeKind.
 	current := OrderedCollection new.
 	contours := OrderedCollection with: current
+]
+
+{ #category : 'vertices' }
+B5ShapeBuilder >> bezierVertex: aControlPoint control2: anotherControlPoint anchor: anAnchor [
+	"p5js bezierVertex(): a cubic curve from the last vertex to anAnchor"
+
+	self ensureBegun.
+	kind allowsCurves ifFalse: [ ^ self error: 'bezierVertex is only for a path, not for ' , kind kindName ].
+	self add: (B5BezierVertex control1: aControlPoint control2: anotherControlPoint anchor: anAnchor)
 ]
 
 { #category : 'accessing' }
@@ -120,6 +128,12 @@ B5ShapeBuilder >> endShape: aShapeEndingOrSymbol [
 	^ shape
 ]
 
+{ #category : 'private' }
+B5ShapeBuilder >> ensureBegun [
+
+	self isBuilding ifFalse: [ self error: 'Send beginShape first' ]
+]
+
 { #category : 'initialization' }
 B5ShapeBuilder >> initialize [
 
@@ -141,6 +155,14 @@ B5ShapeBuilder >> kind [
 	^ kind
 ]
 
+{ #category : 'private' }
+B5ShapeBuilder >> reset [
+
+	kind := nil.
+	contours := nil.
+	current := nil
+]
+
 { #category : 'vertices' }
 B5ShapeBuilder >> splineVertex: aPoint [
 	"p5js splineVertex(): the shape goes smoothly through aPoint (and the other spline vertices that follow)"
@@ -155,26 +177,4 @@ B5ShapeBuilder >> vertex: aPoint [
 	"p5js vertex(x, y)"
 
 	self add: (B5PointVertex point: aPoint)
-]
-
-{ #category : 'private' }
-B5ShapeBuilder >> add: aVertex [
-
-	self ensureBegun.
-	current ifNil: [ ^ self error: 'A vertex after endContour: the outline cannot go on' ].
-	current add: aVertex
-]
-
-{ #category : 'private' }
-B5ShapeBuilder >> ensureBegun [
-
-	self isBuilding ifFalse: [ self error: 'Send beginShape first' ]
-]
-
-{ #category : 'private' }
-B5ShapeBuilder >> reset [
-
-	kind := nil.
-	contours := nil.
-	current := nil
 ]

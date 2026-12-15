@@ -70,6 +70,15 @@ B5ColorTests >> testHSLLightness [
 ]
 
 { #category : 'tests' }
+B5ColorTests >> testLerpAcceptsColorAndClamps [
+
+	| red |
+	red := B5ColorMode rgb colorFirst: 255 second: 0 third: 0.
+	self assert: (red lerp: Color blue amount: 2) asColor equals: Color blue.
+	self assert: (red lerp: Color blue amount: -1) asColor equals: Color red
+]
+
+{ #category : 'tests' }
 B5ColorTests >> testLerpEndsAndMiddle [
 
 	| red blue middle |
@@ -81,15 +90,6 @@ B5ColorTests >> testLerpEndsAndMiddle [
 	self assert: (middle red - 127.5) abs < 2.
 	self assert: (middle blue - 127.5) abs < 2.
 	self assert: middle mode equals: red mode
-]
-
-{ #category : 'tests' }
-B5ColorTests >> testLerpAcceptsColorAndClamps [
-
-	| red |
-	red := B5ColorMode rgb colorFirst: 255 second: 0 third: 0.
-	self assert: (red lerp: Color blue amount: 2) asColor equals: Color blue.
-	self assert: (red lerp: Color blue amount: -1) asColor equals: Color red
 ]
 
 { #category : 'tests' }
@@ -110,18 +110,6 @@ B5ColorTests >> testRGBReadsChannels [
 ]
 
 { #category : 'tests' }
-B5ColorTests >> testSpaceColorMode [
-
-	| space color |
-	space := B5Space new.
-	self assert: space colorMode equals: B5ColorMode rgb.
-	space colorMode: B5ColorMode hsb.
-	color := space colorFirst: 0 second: 100 third: 100.
-	self assert: color asColor equals: Color red.
-	self assert: color mode equals: B5ColorMode hsb
-]
-
-{ #category : 'tests' }
 B5ColorTests >> testSpaceBackgroundAndClear [
 
 	| space |
@@ -133,4 +121,16 @@ B5ColorTests >> testSpaceBackgroundAndClear [
 	space clear.
 	self assert: space root children isEmpty.
 	self assert: space root background paint color equals: Color transparent
+]
+
+{ #category : 'tests' }
+B5ColorTests >> testSpaceColorMode [
+
+	| space color |
+	space := B5Space new.
+	self assert: space colorMode equals: B5ColorMode rgb.
+	space colorMode: B5ColorMode hsb.
+	color := space colorFirst: 0 second: 100 third: 100.
+	self assert: color asColor equals: Color red.
+	self assert: color mode equals: B5ColorMode hsb
 ]
