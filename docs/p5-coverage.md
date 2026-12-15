@@ -1,6 +1,6 @@
 # p5.js coverage
 
-Status: done, partial, planned, won't do. Updated at the end of each phase (last: Phase 3).
+Status: done, partial, planned, won't do. Updated at the end of each phase (last: Phase 4).
 
 | p5 | Status | Bloc5 equivalent |
 |---|---|---|
@@ -33,4 +33,11 @@ Status: done, partial, planned, won't do. Updated at the end of each phase (last
 | `frameRate` | done | `B5Space>>frameRate:` |
 | `mouseX`, `mouseY` | partial | `B5EventHandler` |
 | `map`, `norm` | done | `Number` extensions |
+| `random`, `randomSeed` | done | `B5UniformRandom` (`next`, `nextBelow:`, `nextFrom:to:`, `choose:`), `seed:`, `B5Space>>randomSource`, `randomSeed:` |
+| `randomGaussian` | done | `B5GaussianRandom` |
+| `noise`, `noiseSeed`, `noiseDetail` | done | `B5NoiseSource`, `B5PerlinNoise`, `B5Space>>noiseSeed:`, `noiseDetail:falloff:` |
+| `constrain`, `lerp`, `mag`, `smoothstep` | done | `Number>>constrainFrom:to:`, `lerpTo:amount:`, `magnitudeWith:`, `smoothstepFrom:to:` |
+| `dist` | done | `B5Vector>>dist:`, `Point>>dist:` |
+| `degrees`, `radians` | done | Pharo `radiansToDegrees`, `degreesToRadians` |
+| `createVector`, `p5.Vector` | done | `B5Vector` (immutable, see phase-04-math.md), `B5Space>>createVectorX:y:z:` |
 | everything else | planned | see ROADMAP.md |

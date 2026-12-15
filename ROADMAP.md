@@ -139,7 +139,7 @@ A phase is ticked only when its code, tests, examples **and** documentation (see
 - [x] 1 Style and color (Strategy, Value object, Command, Composite) — doc: `phase-01-style-color.md` (`blendMode`, `erase`, `smooth` moved to Phase 8, see the doc)
 - [x] 2 Missing 2D shapes (Factory, Strategy, Template Method) — doc: `phase-02-shapes.md`
 - [x] 3 Custom shapes (Builder, Composite, Visitor) — doc: `phase-03-custom-shapes.md`
-- [ ] 4 Math and random (Value object, Strategy) — doc: `phase-04-math.md`
+- [x] 4 Math and random (Value object, Strategy) — doc: `phase-04-math.md`
 - [ ] 5 Text and image (Strategy, Decorator, Flyweight) — doc: `phase-05-text-image.md`
 - [ ] 6 Events (Observer) — doc: `phase-06-events.md`
 - [ ] 7 Data, time, DOM (Adapter, Strategy, Factory) — doc: `phase-07-data-dom.md`

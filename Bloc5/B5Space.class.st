@@ -7,6 +7,13 @@ Phase 1 adds, a la p5js:
   colorMode: aMode     - B5ColorMode rgb, hsb or hsl, used by the color creation messages
   colorFirst:second:third: / colorGray: - p5js color(), answer a B5Color in the current mode
 The space owns a B5Style, which holds its color mode.
+
+Phase 4 adds, a la p5js:
+  randomSource / randomSource:  - the B5RandomSource behind random(); replace it to change the distribution
+  noiseSource / noiseSource:    - the B5NoiseSource behind noise()
+  randomSeed: / noiseSeed:      - p5js randomSeed() and noiseSeed()
+  noiseDetail:falloff:          - p5js noiseDetail()
+  createVectorX:y: (z:)         - p5js createVector()
 "
 Class {
 	#name : 'B5Space',
@@ -16,7 +23,9 @@ Class {
 	#instVars : [
 		'frameRate',
 		'mousePosition',
-		'style'
+		'style',
+		'randomSource',
+		'noiseSource'
 	],
 	#category : 'Bloc5-Space',
 	#package : 'Bloc5',
@@ -85,6 +94,8 @@ B5Space >> initialize [
 	style := B5Style new.
 	self extent: self class extent.
 	self frameRate: 60.
+	randomSource := B5RandomSource uniform.
+	noiseSource := B5NoiseSource perlin.
 	self root background: Color white.
 	mousePosition := 0@0.
 self root addEventHandlerOn: BlMouseMoveEvent do: [ :event |
@@ -169,4 +180,65 @@ B5Space >> style [
 	"The B5Style of the space: its color mode"
 
 	^ style
+]
+
+{ #category : 'math' }
+B5Space >> createVectorX: xNumber y: yNumber [
+	"p5js createVector(x, y)"
+
+	^ B5Vector x: xNumber y: yNumber
+]
+
+{ #category : 'math' }
+B5Space >> createVectorX: xNumber y: yNumber z: zNumber [
+	"p5js createVector(x, y, z)"
+
+	^ B5Vector x: xNumber y: yNumber z: zNumber
+]
+
+{ #category : 'math' }
+B5Space >> noiseDetail: anInteger falloff: aNumber [
+	"p5js noiseDetail(lod, falloff)"
+
+	noiseSource octaves: anInteger falloff: aNumber
+]
+
+{ #category : 'math' }
+B5Space >> noiseSeed: anInteger [
+	"p5js noiseSeed(seed)"
+
+	noiseSource seed: anInteger
+]
+
+{ #category : 'math' }
+B5Space >> noiseSource [
+	"The B5NoiseSource of the space (Perlin noise by default)"
+
+	^ noiseSource
+]
+
+{ #category : 'math' }
+B5Space >> noiseSource: aB5NoiseSource [
+
+	noiseSource := aB5NoiseSource
+]
+
+{ #category : 'math' }
+B5Space >> randomSeed: anInteger [
+	"p5js randomSeed(seed)"
+
+	randomSource seed: anInteger
+]
+
+{ #category : 'math' }
+B5Space >> randomSource [
+	"The B5RandomSource of the space (uniform by default)"
+
+	^ randomSource
+]
+
+{ #category : 'math' }
+B5Space >> randomSource: aB5RandomSource [
+
+	randomSource := aB5RandomSource
 ]
