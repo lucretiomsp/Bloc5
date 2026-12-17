@@ -87,8 +87,8 @@ Each phase ends with these documents, and the phase is not done without them:
 | Structure | `drawAnimation:`, `frameRate:` | `setup`/`draw` split, `loop`/`noLoop`/`redraw`/`isLooping`, `frameCount`, `deltaTime`, `millis`, `createCanvas`/`resizeCanvas`, `createGraphics` |
 | Events | per-shape mouse and key handlers, `mouseX`/`mouseY` | space-level handlers, `pmouseX`, `mouseButton`, `mouseIsPressed`, `key`/`keyCode`/`keyIsPressed`/`keyIsDown`, `windowResized`, touch |
 | Math | `map:`, `norm:`, hit test | `random*`, `noise*`, `constrain`, `dist`, `lerp`, `mag`, `smoothstep`, a `p5.Vector` equivalent |
-| Typography | `B5Text` (`fontSize:`, `fontName:`) | `textAlign`, `textStyle`, `textWidth`, `textLeading`, `textWrap`, `textBounds`, `loadFont` |
-| Image | `B5Image` from a file | `image()`, `imageMode`, `tint`, pixels, `filter`, `blend`, `copy`, `mask`, `save*` |
+| Typography | `B5Text` with `textAlign`, `textStyle`, `textWidth`, `textLeading`, `textWrap`, `textBounds` (Phase 5) | `loadFont`, outline of the glyphs |
+| Image | `B5Image` with `imageMode`, `tint`, `colorAt:`, `filter`, `copy`, `mask`, `saveTo:` (Phase 5) | `blend`, `loadPixels`/`pixels`, `saveCanvas`, `saveGif` |
 | I/O, data, time | none | `loadJSON/Strings/Table/XML`, `save*`, `storeItem`/`getItem`, `day`/`hour`/…, `nf*`, `print` |
 | DOM | none | `createButton`/`Slider`/`Input`/`Checkbox`… as Bloc widget wrappers |
 | 3D / WebGL | none | `box`, `sphere`, lights, `camera`, shaders, models (raylib FFI planned) |
@@ -140,8 +140,8 @@ A phase is ticked only when its code, tests, examples **and** documentation (see
 - [x] 2 Missing 2D shapes (Factory, Strategy, Template Method) — doc: `phase-02-shapes.md`
 - [x] 3 Custom shapes (Builder, Composite, Visitor) — doc: `phase-03-custom-shapes.md`
 - [x] 4 Math and random (Value object, Strategy) — doc: `phase-04-math.md`
-- [ ] 5 Text and image (Strategy, Decorator, Flyweight) — doc: `phase-05-text-image.md`
-- [ ] 6 Events (Observer) — doc: `phase-06-events.md`
-- [ ] 7 Data, time, DOM (Adapter, Strategy, Factory) — doc: `phase-07-data-dom.md`
+- [x] 5 Text and image (Strategy, Decorator, Value object) — doc: `phase-05-text-image.md` (`loadFont`, `blend`, `loadPixels` and the outline of text moved out, see the doc)
+- [~] 6 Events (Observer) — skipped on purpose: Bloc5 stays loyal to the Bloc event API (no p5.js named handlers). The mapping is in `phase-07-data-dom.md` and `p5-coverage.md`. `frameCount`/`deltaTime`/`millis`, `mouseX`-style state and `cursor` are not done
+- [x] 7 DOM controls only (Template Method, Factory, Observer) — doc: `phase-07-data-dom.md` (data loading, saving, storage, time, `nf*` and `print` were not chosen and are deferred, see the doc)
 - [ ] 8 Off-screen and 3D, optional (Bridge) — doc: `phase-08-offscreen-3d.md`
 - [ ] 9 Sketch lifecycle, last and optional (Template Method, State, Facade) — doc: `phase-09-sketch.md`

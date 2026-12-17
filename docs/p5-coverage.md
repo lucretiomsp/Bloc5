@@ -1,6 +1,6 @@
 # p5.js coverage
 
-Status: done, partial, planned, won't do. Updated at the end of each phase (last: Phase 4).
+Status: done, partial, planned, won't do. Updated at the end of each phase (last: Phase 7).
 
 | p5 | Status | Bloc5 equivalent |
 |---|---|---|
@@ -17,8 +17,22 @@ Status: done, partial, planned, won't do. Updated at the end of each phase (last
 | `beginContour`, `endContour` | done | `B5ShapeBuilder>>beginContour`, `endContour` (holes) |
 | `quadraticVertex`, `arcVertex` | planned | not done |
 | `curveTightness` | planned | not done |
-| `text` | partial | `B5Text` |
-| `image` | partial | `B5Image` |
+| `text` | done | `B5Text` (a `B5Shape`: one child per line), `B5Text class>>string:at:`, `at:size:` for the box |
+| `textFont`, `textSize`, `textStyle` | done | `textFont:`, `textSize:`, `textStyle:` (`B5Font`, `B5FontEmphasis`); `fontName:` and `fontSize:` still work |
+| `textAlign` | done | `textAlign:`, `textAlign:vertical:` (`B5HorizontalAlign`, `B5VerticalAlign`). Default vertical is `#top`, not baseline |
+| `textLeading`, `textWrap` | done | `textLeading:`, `textWrap:` (`B5TextWrap`: `B5WordWrap`, `B5CharWrap`) |
+| `textWidth`, `textAscent`, `textDescent`, `textBounds` | done | `textWidth:`, `textAscent`, `textDescent`, `textBounds` (`B5Font>>widthOf:`) |
+| `loadFont`, `textFont(font)` from a file | done | `B5Space>>loadFont:`, `B5FontLoader`; see phases/phase-05-fonts.md |
+| `textToPoints`, `fontBounds` | planned | not done |
+| `fill` and `stroke` on text | partial | `fill:` colors the glyphs. The outline from `stroke` is kept in the style but not drawn |
+| `image`, `loadImage`, `createImage` | done | `B5Image` (a `B5Shape`): `fromFilePath:`, `fromForm:`, `width:height:`, `at:size:`, `sourceRect:` |
+| `imageMode` | done | `mode:` (`#corner`, `#center`, `#corners`), as `rectMode` |
+| `tint`, `noTint` | done | `tint:`, `noTint` (`B5TintFilter`, `B5Style>>tint`) |
+| `filter` | done | `filter:`, `filter:with:` (`B5ImageFilter`: gray, invert, opaque, threshold, posterize, blur, erode, dilate). Shaders are planned |
+| `get`, `set` | done | `colorAt:`, `colorAt:put:`, `copyFrom:` |
+| `copy`, `mask`, `resize`, `save` | done | `copy:of:to:`, `mask:` (`B5MaskFilter`), `resize:`, `saveTo:` (PNG) |
+| `loadPixels`, `pixels`, `updatePixels` | planned | use `colorAt:` and `colorAt:put:` |
+| `blend`, `saveCanvas`, `saveGif` | planned | `blend` needs `blendMode` (Phase 8); `save*` are Phase 7 (`B5Saver`) |
 | `fill`, `noFill`, `stroke`, `noStroke`, `strokeWeight`, `strokeCap` | done | `fill:`, `noFill`, `stroke:`, `noStroke`, `strokeWeight:`, `strokeCap:` (`B5StrokeCap` objects: `B5RoundCap`, `B5SquareCap`, `B5ProjectCap`) |
 | `strokeJoin` | done | `strokeJoin:` with `B5StrokeJoin` (miter, round, bevel) |
 | `colorMode`, `color` | done | `B5ColorMode` (`B5RGBMode`, `B5HSBMode`, `B5HSLMode`), `B5Color`, `B5Space>>colorMode:` |
@@ -40,4 +54,10 @@ Status: done, partial, planned, won't do. Updated at the end of each phase (last
 | `dist` | done | `B5Vector>>dist:`, `Point>>dist:` |
 | `degrees`, `radians` | done | Pharo `radiansToDegrees`, `degreesToRadians` |
 | `createVector`, `p5.Vector` | done | `B5Vector` (immutable, see phase-04-math.md), `B5Space>>createVectorX:y:z:` |
+| `createButton`, `createCheckbox`, `createSlider`, `createInput` | done | `B5Space>>controls` (`B5ControlFactory`): `createButton:`, `createCheckbox:checked:`, `createSlider:max:value:step:`, `createInput:`. Controls are `B5Control` elements, see phase-07-data-dom.md |
+| `value`, `checked`, `input(fn)`, `changed(fn)` on controls | done | `value`, `value:`, `checked`, `checked:`, `onChange:` / `B5ControlChanged` |
+| `createP` | done | `B5Text` |
+| `createSelect`, `createRadio`, `createColorPicker`, `createFileInput`, `createImg`, `createDiv` | planned | new `B5Control` subclasses, not started |
+| event handlers (`mousePressed`, `keyPressed`, `windowResized`, touch…) | won't do | Bloc5 stays with the Bloc event API (`BlMouseDownEvent`, `addEventHandlerOn:do:`, the `B5EventHandler` shortcuts). Phase 6 was skipped on purpose |
+| `loadJSON`, `loadStrings`, `loadTable`, `loadXML`, `save*`, `storeItem`/`getItem`, `day`/`hour`/…, `nf*`, `print` | planned | deferred from Phase 7, not started |
 | everything else | planned | see ROADMAP.md |

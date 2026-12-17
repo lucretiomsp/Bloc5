@@ -54,7 +54,7 @@ classDiagram
 ```
 
 ## Usage examples
-All of them are in `B5MathExamples` (`<script:>`).
+All of them are in `B5MathExamples` (`<script:>`). For a walk through every feature, paste the blocks of [phase-04-playground.st](phase-04-playground.st) in a Playground one at a time: each says what you should see.
 
 ```smalltalk
 "random with a seed: the same numbers every time"

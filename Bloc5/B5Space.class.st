@@ -125,6 +125,20 @@ B5Space >> controls [
 	^ controls
 ]
 
+{ #category : 'text' }
+B5Space >> availableFonts [
+	"The names of the font families that textFont: accepts, the loaded ones included"
+
+	^ B5FontLoader new availableFamilies
+]
+
+{ #category : 'text' }
+B5Space >> loadFont: aPathOrFileReference [
+	"p5js loadFont(path): a B5Font of the file, usable with textFont:"
+
+	^ B5Font loadFrom: aPathOrFileReference
+]
+
 { #category : 'math' }
 B5Space >> createVectorX: xNumber y: yNumber [
 	"p5js createVector(x, y)"

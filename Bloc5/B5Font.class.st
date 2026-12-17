@@ -9,7 +9,7 @@ p5js mapping:
 - textStyle(s) -> withEmphasis:
 - textWidth(str) -> widthOf:
 - textAscent(), textDescent() -> ascent, descent
-- loadFont() is deferred (see docs/phases/phase-05-text-image.md): only the fonts Bloc already knows by family name are available.
+- loadFont(path) -> B5Font loadFrom: path (see B5FontLoader and docs/phases/phase-05-fonts.md)
 
 Defaults: Helvetica, size 16, normal emphasis (the defaults B5Text always had).
 
@@ -62,6 +62,13 @@ B5Font class >> family: aString size: aNumber emphasis: aSymbolOrEmphasis [
 		  setSize: aNumber;
 		  setEmphasis: aSymbolOrEmphasis asB5FontEmphasis;
 		  yourself
+]
+
+{ #category : 'instance creation' }
+B5Font class >> loadFrom: aPathOrFileReference [
+	"p5js loadFont(path): load the TTF, OTF or TTC file and answer a regular font of its family, in the default size. See B5FontLoader"
+
+	^ B5FontLoader new load: aPathOrFileReference
 ]
 
 { #category : 'comparing' }

@@ -18,5 +18,11 @@ BaselineOfBloc5 >> baseline: spec [
 		spec
 			package: 'Bloc5'
 			with: [ spec requires: #('Bloc') ].
-		spec group: 'default' with: #('Bloc5') ]
+		spec
+			package: 'Bloc5-Tests'
+			with: [ spec requires: #('Bloc5') ].
+		spec
+			group: 'default' with: #('Bloc5' 'Bloc5-Tests');
+			group: 'Core' with: #('Bloc5');
+			group: 'Tests' with: #('Bloc5-Tests') ]
 ]

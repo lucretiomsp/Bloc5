@@ -55,7 +55,7 @@ classDiagram
 ```
 
 ## Usage examples
-All of them are in `B5CurvesExamples` (`<script:>`).
+All of them are in `B5CurvesExamples` (`<script:>`). For a walk through every feature, paste the blocks of [phase-02-playground.st](phase-02-playground.st) in a Playground one at a time: each says what you should see.
 
 ```smalltalk
 "rounded rectangle"
